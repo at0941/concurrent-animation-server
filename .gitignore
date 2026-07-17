@@ -1,0 +1,27 @@
+# Build outputs
+*.o
+animate_server
+animate_client
+tests/common_test
+tests/server_test
+
+# Runtime files
+FIFO_*
+users.txt
+users_test_backup.txt
+server_test.log
+*.dat
+*.mp4
+*.log
+
+# External dependency
+libanimate/
+
+# Editor and OS files
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+*Zone.Identifier
