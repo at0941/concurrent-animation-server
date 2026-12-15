@@ -13,7 +13,7 @@ CLIENT_OBJS := $(CLIENT_SRCS:.c=.o)
 COMMON_TEST := tests/common_test
 SERVER_TEST := tests/server_test
 
-.PHONY: default build clean libanimate test
+.PHONY: default build clean libanimate test test-core
 
 default: build
 
@@ -24,7 +24,7 @@ build: animate_server animate_client
 libanimate:
 	@if [ ! -d libanimate ]; then \
 		echo "ERROR: libanimate not found" >&2; \
-		echo "Download and unzip libanimate.zip from P2 resources" >&2; \
+		echo "Provide libanimate/include/animate/animate.h and libanimate/lib/libanimate.a (see README)" >&2; \
 		false; \
 	fi
 
@@ -48,6 +48,10 @@ $(SERVER_TEST): tests/server_test.c
 
 test: default $(COMMON_TEST) $(SERVER_TEST)
 	@./tests/run_tests.sh
+
+# Helper and client tests that build without the external rendering library
+test-core: animate_client $(COMMON_TEST)
+	@./$(COMMON_TEST)
 
 clean:
 	@echo "Cleaning build outputs..."

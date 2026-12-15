@@ -86,7 +86,13 @@ sam 5
 
 ## Testing
 
-With the external rendering dependency installed, run:
+The client and the helper tests build without the rendering library:
+
+```bash
+make test-core
+```
+
+With the external rendering dependency installed, run the full suite, including the server connection, response and RPC tests:
 
 ```bash
 make test
@@ -101,7 +107,3 @@ make clean
 ## Design highlights
 
 The main event loop monitors registered clients without creating a thread per connection. Incoming commands are converted into tasks and placed into a shared queue. A fixed worker pool processes tasks concurrently, while per-client sequence numbers ensure responses are written in request order. Shared resources are protected with mutexes, and barrier requests coordinate users working with the same canvas.
-
-## Portfolio note
-
-This repository is a cleaned portfolio version of a systems programming project completed during my Software Engineering degree. Assessment instructions, supplied binaries, supplied documentation and marking materials are not included.
